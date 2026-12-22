@@ -1,0 +1,98 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>مراجعة الفارما</title>
+<meta name="claude:search" content="اختبار مراجعة في علم الأدوية بأسئلة اختيار من متعدد إنجليزية وشرح عربي، مع تصحيح ونسبة مئوية وإعادة للأخطاء.">
+<style>
+:root{--bg:#eef4f3;--card:#fff;--ink:#102f33;--mute:#526b6e;--line:#c5d8d6;--main:#0b6e75;--on:#fff;--ok:#1d7a45;--no:#b3263e;--hi:#fff1b8;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1f22;--card:#142d31;--ink:#e4f2f0;--mute:#9bb8b9;--line:#2c4d51;--main:#52c4c4;--on:#06262a;--ok:#6fd69a;--no:#ff8a9c;--hi:#4a4013;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0d1f22;--card:#142d31;--ink:#e4f2f0;--mute:#9bb8b9;--line:#2c4d51;--main:#52c4c4;--on:#06262a;--ok:#6fd69a;--no:#ff8a9c;--hi:#4a4013;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Tajawal,system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:16px}
+h1{color:var(--main);margin:8px 0}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:14px 0}
+.en{direction:ltr;text-align:left}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:10px 14px;margin:4px 0;width:100%}
+button.en{text-align:left}
+button.sel,button.go{background:var(--main);color:var(--on);border-color:var(--main)}
+.ok{color:var(--ok);font-weight:700}.no{color:var(--no);font-weight:700}
+.why{background:var(--hi);border-radius:8px;padding:8px 10px}
+small{color:var(--mute)}
+.score{font-size:56px;font-weight:800;color:var(--main);margin:0}
+</style><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet"></head><body><main id="app"></main>
+<script>
+// [سؤال, الصحيح, خطأ, خطأ, خطأ, شرح, من الملفات]
+const D={
+"الأوتاكويدات والـNSAIDs والنقرس":[
+["Drug of choice in anaphylaxis?","Epinephrine","Diphenhydramine","Hydrocortisone","Montelukast","الأدرينالين يعالج التشنج القصبي والصدمة معاً وبسرعة.",1],
+["Which drug irreversibly inhibits platelet COX?","Aspirin","Ibuprofen","Celecoxib","Naproxen","الأسبرين يؤستل COX نهائياً، والباقي تثبيطه عكوس.",1],
+["Which analgesic poses a risk in a patient with prior TIA?","Celecoxib","Paracetamol","Low-dose aspirin","None of them","مثبطات COX-2 تقلل PGI2 وتبقي TXA2 فتزيد الجلطات.",1],
+["Antidote for paracetamol poisoning?","N-acetylcysteine","Naloxone","Flumazenil","Vitamin K","NAC يعيد مخزون الجلوتاثيون ويحمي الكبد.",0],
+["Which drug is NOT used to relieve an acute gout attack?","Probenecid","Colchicine","Naproxen","Prednisone","البروبنسيد للوقاية طويلة المدى وليس للنوبة.",1],
+["Allopurinol dangerously raises levels of:","Azathioprine","Colchicine","Paracetamol","Penicillin","كلاهما مرتبط بـ Xanthine oxidase، فيتراكم ويثبط نخاع العظم.",1]],
+"الجهاز التنفسي":[
+["Mast cell stabilizer used only for prophylaxis?","Cromolyn","Albuterol","Ipratropium","Prednisone","كرومولين يمنع تحرر الهيستامين قبل التعرض ولا يوقف النوبة.",1],
+["Which inhibits 5-lipoxygenase?","Zileuton","Montelukast","Zafirlukast","Omalizumab","Zileuton يمنع التصنيع، و«lukast» تغلق المستقبل.",1],
+["Which β2 agonist is NOT a rescue drug?","Salmeterol","Albuterol","Terbutaline","Salbutamol","سالميتيرول طويل المفعول وبطيء البدء.",1],
+["Common local adverse effect of inhaled steroids?","Oral candidiasis","Hypokalemia","Tremor","Insomnia","المضمضة بعد البخة تقلل الفطريات.",1],
+["Monoclonal antibody that binds IgE?","Omalizumab","Infliximab","Evolocumab","Idarucizumab","OmalizumabـE: تذكّر أنه ضد IgE.",1],
+["Mucolytic that breaks disulfide bonds (lecture list):","Carbocisteine","Guaifenesin","Dextromethorphan","Codeine","سيستين يرتبط بالكبريت. Guaifenesin طارد يزيد الماء.",1]],
+"الجهاز الهضمي":[
+["When should a PPI be taken?","30-60 min before breakfast","After dinner","With antacids","At bedtime only","تحتاج مضخات نشطة، والوجبة تنشطها.",1],
+["Classic H. pylori triple therapy:","PPI + clarithromycin + amoxicillin","PPI + bismuth","H2RA + sucralfate","Amoxicillin alone","مثبط حمض مع مضادين حيويين لمدة 14 يوماً.",1],
+["Antacid that mainly causes constipation:","Aluminum hydroxide","Magnesium hydroxide","Sodium citrate","Magnesium oxide","Al = إمساك، Mg = إسهال.",0],
+["Metoclopramide boxed warning:","Tardive dyskinesia","QT shortening","Rhabdomyolysis","Agranulocytosis","لأنه يغلق D2، فلا يتجاوز 12 أسبوعاً.",1],
+["Aprepitant blocks which receptor?","NK1","5-HT3","D2","CB1","«pitant» = مضاد NK1 (المادة P).",1],
+["Which antiemetic is a 5-HT3 antagonist?","Ondansetron","Domperidone","Aprepitant","Olanzapine","«setron» = 5-HT3.",0]],
+"الدم والدهون وفقر الدم":[
+["Alternative anticoagulant in HIT?","Argatroban","Enoxaparin","Dalteparin","Lower dose heparin","أوقف كل الهيبارينات واستخدم مثبط ثرومبين مباشر.",1],
+["Antidote of dabigatran?","Idarucizumab","Protamine","Vitamin K","Andexanet alfa","Ida مع دابيغاتران، وبروتامين للهيبارين.",1],
+["Warfarin monitoring test:","PT / INR","aPTT","Platelet count","Bleeding time","WePT: وارفارين PT، وهيبارين aPTT.",0],
+["Ezetimibe mechanism:","Blocks intestinal cholesterol absorption","Inhibits HMG-CoA reductase","Inhibits PCSK9","Activates PPAR-α","الستاتين يمنع التصنيع، والإيزيتيمايب يمنع الامتصاص.",1],
+["PCSK9 inhibitors are given:","Subcutaneously","Orally","Intramuscularly","Rectally","أجسام مضادة (بروتين) تُهضم لو أُخذت فموياً.",1],
+["Protein that transports iron in plasma:","Transferrin","Ferritin","Albumin","Hemoglobin","Transferrin ينقل، Ferritin يخزن.",1]],
+"المهدئات والاكتئاب":[
+["Best anxiolytic for an elderly man with mild dementia:","Buspirone","Alprazolam","Triazolam","Temazepam","لا يسبب تهدئة أو اعتماداً يُذكر، ومفعوله يتأخر.",1],
+["Benzodiazepine antidote:","Flumazenil","Naloxone","Atropine","Physostigmine","Flu للبنزو، Nalox للأفيون.",1],
+["Suvorexant is an antagonist of:","Orexin receptors","Melatonin receptors","GABA-A","H1","Orexin يُبقيك مستيقظاً، وإغلاقه ينيمك.",1],
+["Depression with neuropathic pain:","Duloxetine","Fluoxetine","Citalopram","Fluvoxamine","SNRI: السيروتونين والنورأدرينالين يخففان الألم.",1],
+["Antidepressant to avoid in angle-closure glaucoma:","Amitriptyline","Sertraline","Bupropion","Fluvoxamine","TCA له تأثير مضاد للكولين فيرفع ضغط العين.",1],
+["MAOI + aged cheese causes:","Hypertensive crisis","Hypoglycemia","Sedation","Bradycardia","التيرامين لا يتكسر فيطلق النورأدرينالين.",1]],
+"الذهان والصرع وباركنسون وألزهايمر":[
+["Antipsychotic for Parkinson psychosis:","Quetiapine","Haloperidol","Fluphenazine","Chlorpromazine","أعراض خارج هرمية قليلة.",1],
+["Treatment of acute dystonia:","Benztropine","Valbenazine","Bromocriptine","Lithium","مضاد كولين للحاد، وValbenazine لخلل الحركة المتأخر.",1],
+["First choice for pure absence seizures:","Ethosuximide","Carbamazepine","Phenytoin","Tiagabine","يغلق قنوات Ca من نوع T.",1],
+["Phenytoin dental adverse effect:","Gingival overgrowth","Caries","Enamel erosion","Jaw necrosis","سؤال متكرر: تضخم اللثة.",1],
+["Entacapone inhibits:","COMT","MAO-B","Dopa decarboxylase","Acetylcholinesterase","«capone» = مثبط COMT.",1],
+["Memantine is:","An NMDA antagonist","A cholinesterase inhibitor","A dopamine agonist","An NMDA agonist","يحمي من سمية الغلوتامات، أما donepezil فيزيد ACh.",1]],
+"الأفيونيات":[
+["Main cause of death in opioid overdose:","Respiratory depression","Miosis","Euphoria","Emesis","الثلاثية: غيبوبة، حدقة دبوسية، تثبيط تنفس.",1],
+["Opioid effects with NO tolerance:","Miosis and constipation","Analgesia and euphoria","Euphoria and miosis","Analgesia and sedation","تذكّر: الحدقة والإمساك يبقيان.",1],
+["Toxic metabolite causing seizures with pethidine:","Normeperidine","Morphine-6-glucuronide","NAPQI","Norfluoxetine","لا يعكسه النالوكسون.",1],
+["Opioid that also blocks NMDA:","Methadone","Fentanyl","Codeine","Oxycodone","مفيد للألم العصبي ولسحب الإدمان.",1],
+["Potency of fentanyl vs morphine:","About 100 times","About 3 times","Equal","One tenth","الهيروين نحو 3 مرات، والفنتانيل نحو 100.",1],
+["Why can a patient relapse after naloxone?","Naloxone is short acting","It is a partial agonist","It is given orally","It causes tolerance","مفعوله أقصر من الأفيون فقد يعود تثبيط التنفس.",1]],
+"التخدير":[
+["Lower MAC means:","Higher potency","Lower potency","Faster induction","More metabolism","MAC عكس القوة.",1],
+["Low blood:gas coefficient gives:","Rapid induction and recovery","Slow induction","High potency","More protein binding","قليل الذوبان في الدم فيصل الدماغ سريعاً.",1],
+["Best induction agent for asthma with hypotension:","Ketamine","Propofol","Thiopental","Diazepam","يوسع القصبات ويرفع الضغط.",1],
+["Thiopental action ends mainly by:","Redistribution","Rapid metabolism","Renal excretion","Plasma esterases","يغادر الدماغ إلى العضلات ثم الدهون.",1],
+["Why are local anesthetics weak in infected tissue?","Less unionized drug","More unionized drug","Faster liver metabolism","Protein binding","الوسط الحمضي يؤين الدواء فلا يعبر الغشاء.",1],
+["Which is an ester local anesthetic?","Procaine","Lidocaine","Bupivacaine","Ropivacaine","الأميد فيه حرف i قبل caine: Lidocaine.",1]]};
+const app=document.getElementById('app'),all=Object.entries(D).flatMap(([s,a])=>a.map(q=>({s,q})));
+let cur=[],ans=[];
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function el(t,txt,c,p=app){const e=document.createElement(t);e.textContent=txt||'';if(c)e.className=c;p.append(e);return e}
+function btn(t,fn,c,p){const b=el('button',t,c,p);b.onclick=fn;return b}
+function home(){app.textContent='';el('h1','مراجعة الفارما');el('p','اختر قسماً. أجب من ذاكرتك أولاً، ثم راجع الشرح وأعد أخطاءك.');
+btn('كل الأقسام ('+all.length+' سؤالاً)',()=>start(all),'go');for(const s in D)btn(s,()=>start(all.filter(x=>x.s==s)));scrollTo(0,0)}
+function start(list){cur=mix(list).map(x=>({...x,o:mix(x.q.slice(1,5))}));ans=[];app.textContent='';
+const top=el('p','');
+cur.forEach((x,i)=>{const d=el('div','','q');el('small',(i+1)+' من '+cur.length+(x.q[6]?'، من ملفاتك':'، سؤال إضافي'),'',d);el('p',x.q[0],'en',d);
+const bs=x.o.map(o=>btn(o,e=>{ans[i]=o;bs.forEach(b=>b.classList.toggle('sel',b==e.currentTarget));top.textContent='أجبت عن '+Object.keys(ans).length+' من '+cur.length},'en',d))});
+let sure=false;const f=btn('صحّح إجاباتي',()=>{const left=cur.length-Object.keys(ans).length;if(left&&!sure){sure=true;f.textContent='بقي '+left+' بلا إجابة، اضغط مرة أخرى للتصحيح';return}result()},'go');
+btn('رجوع للأقسام',home);scrollTo(0,0)}
+function result(){app.textContent='';const wrong=cur.filter((x,i)=>ans[i]!==x.q[1]),n=cur.length-wrong.length;
+el('p',Math.round(n/cur.length*100)+'%','score');el('p','أجبت صحيحاً عن '+n+' من '+cur.length);
+if(wrong.length)btn('أعد أخطائي فقط ('+wrong.length+')',()=>start(wrong),'go');btn('أعد الاختبار كاملاً',()=>start(cur));btn('الأقسام',home);
+cur.forEach((x,i)=>{const d=el('div','','q'),good=ans[i]===x.q[1];el('p',good?'✓ صحيحة':'✗ خاطئة',good?'ok':'no',d);el('p',x.q[0],'en',d);
+if(!good)el('p','Your answer: '+(ans[i]||'none'),'en no',d);el('p','Correct: '+x.q[1],'en ok',d);el('p',x.q[5],'why',d)});scrollTo(0,0)}
+home();
+</script></body></html>
